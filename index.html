@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>原神数值理论计算器</title>
+<link rel="icon" type="image/png" href="images/paimon.png">
+<link rel="apple-touch-icon" href="images/paimon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<img id="stageBg" alt="" aria-hidden="true" referrerpolicy="no-referrer">
+
+<header class="sticky-hd">
+  <div class="wrap">
+    <div class="hd-in">
+      <div class="hd-logo"><img src="images/paimon.png" alt="派蒙" width="38" height="38"></div>
+      <div class="hd-title">
+        <h1 class="display">原神数值理论计算器</h1>
+        <p>角色基础属性 · 武器 · 圣遗物主副词条 · 面板数值实时演算</p>
+      </div>
+      <div class="hd-right">
+        <button type="button" id="resetBtn" class="chip segOff" style="padding:7px 12px;font-size:12px;font-weight:600">重置</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="mods">
+
+    <!-- 角色 + 攻击 / 防御 / 精通 -->
+      <button type="button" id="charCard" class="pick tile">
+        <div id="charIconWrap" class="thumb">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--brand)" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M4.6 20c.9-3.9 3.8-6 7.4-6s6.5 2.1 7.4 6" stroke-linecap="round"/></svg>
+        </div>
+        <div class="pbody">
+          <div class="ptag"><span>角色</span><span style="display:none" class="sm-hide">· 观测枢图鉴</span></div>
+          <div id="charName" class="pname">未选择角色</div>
+          <div id="charMeta" class="pmeta">点击打开角色图鉴进行选择</div>
+          <div id="charMats" class="mats" style="display:none"></div>
+          <div id="charTal" class="mats" style="display:none"></div>
+        </div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+
+      <div class="lvlbar" role="group" aria-label="角色等级">
+        <span class="lvltag">角色等级</span>
+        <div class="lvlseg">
+          <button type="button" class="lvlBtn segOn" data-lvl="90">90级</button>
+          <button type="button" class="lvlBtn segOff" data-lvl="95">95级</button>
+          <button type="button" class="lvlBtn segOff" data-lvl="100">100级</button>
+        </div>
+      </div>
+
+      <article class="card card-pad">
+        <div class="clabel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.7" stroke-linecap="round"><path d="M4 19 20 5"/><path d="M13.5 5H20v6.5"/></svg>
+          攻击力
+        </div>
+        <div id="atkTotal" class="big-num">—</div>
+        <div id="atkBreak" class="breakdown">基础 — ｜ 攻击力 — ｜ 固定 —</div>
+      </article>
+
+      <article class="card card-pad">
+        <div class="clabel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.4 2.9 7.6 7 9 4.1-1.4 7-4.6 7-9V6z"/></svg>
+          防御力
+        </div>
+        <div id="defTotal" class="big-num">—</div>
+        <div id="defBreak" class="breakdown">基础 — ｜ 防御力 — ｜ 固定 —</div>
+      </article>
+
+      <article class="card card-pad">
+        <div class="clabel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M12 3 6 9M12 3l6 6M12 21l-6-6M12 21l6-6"/></svg>
+          元素精通
+        </div>
+        <div id="emTotal" class="big-num">—</div>
+        <div id="emBreak" class="breakdown">角色基础 0 ｜ 加成 —</div>
+      </article>
+
+      <article class="card card-pad">
+        <div class="clabel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 6 13h5l-1 8 7-10h-5z"/></svg>
+          元素充能
+        </div>
+        <div id="erTotal" class="big-num">—</div>
+        <div id="erBreak" class="breakdown">角色基础 100.0% ｜ 加成 —</div>
+      </article>
+
+      <article class="card card-pad">
+        <div class="clabel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.5 14.2 15"/><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.4" fill="var(--brand)"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg>
+          暴击率
+        </div>
+        <div id="crTotal" class="big-num">—</div>
+        <div id="crBreak" class="breakdown">角色基础 5.0% ｜ 加成 —</div>
+      </article>
+
+      <article class="card card-pad">
+        <div class="clabel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.5 14.2 15"/><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.4" fill="var(--brand)"/><path d="m18 4 3 3M17.2 6.8 21 3"/></svg>
+          暴击伤害
+        </div>
+        <div id="cdTotal" class="big-num">—</div>
+        <div id="cdBreak" class="breakdown">角色基础 50.0% ｜ 加成 —</div>
+      </article>
+    <!-- 武器 + 圣遗物套装 + 五个位面 -->
+      <button type="button" id="weaponCard" class="mini tile">
+        <div class="mrow">
+          <div id="wpIconWrap" class="micon ic-ph">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--brand)" stroke-width="1.7"><path d="M14 4l6 6M4 20l10-10M4 20l1-4M4 20l4-1"/></svg>
+          </div>
+          <div style="min-width:0">
+            <div id="wpName" class="mname">未选择武器</div>
+            <div id="wpMeta" class="mmeta">点击查看武器图鉴</div>
+          </div>
+        </div>
+        <div id="wpInfo" class="breakdown" style="margin-top:8px">选择武器后自动计入基础攻击力与副词条</div>
+        <div id="wpMats" class="mats" style="display:none"></div>
+      </button>
+
+      <button type="button" id="setCard" class="mini tile">
+        <div class="mrow">
+          <div id="setIconWrap" class="micon ic-ph">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--brand)" stroke-width="1.7"><path d="M12 3.5 14 9l5.5.3-4.3 3.3 1.5 5.3L12 15l-4.7 2.9 1.5-5.3L4.5 9.3 10 9z"/></svg>
+          </div>
+          <div style="min-width:0">
+            <div id="setName" class="mname">未选择套装</div>
+            <div id="setMeta" class="mmeta">点击查看圣遗物图鉴</div>
+          </div>
+        </div>
+        <div id="setEff" class="breakdown" style="margin-top:8px"></div>
+      </button>
+
+      <div id="slotA" style="display:contents"></div>
+      <div id="slotB" style="display:contents"></div>
+      <div id="slotC" style="display:contents"></div>
+      <div id="slotD" style="display:contents"></div>
+      <div id="slotE" style="display:contents"></div>
+  </section>
+
+  <p class="foot">
+    面板攻击力 =（角色基础攻击力 + 武器基础攻击力）×（1 + 攻击力%）+ 固定攻击力 ｜ 角色/圣遗物/武器数据取自原神观测枢图鉴<br>
+    90级取观测枢满级数值；95 / 100级按原神等级成长系数换算（攻击力：五星 ×1.224、四星 ×1.25，防御 ×1.07；95级取半程值）；武器不可升至100级，其基础攻击力固定为90级满级值<br>
+    副词条基础值取五星最高档（观测枢 / 米游社口径），选次数 n 即按 基础×(1+n) 计入面板；输入框可直接覆盖次数；暴击率 / 暴击伤害在角色基础 5% / 50% 之上叠加<br>角色突破材料与天赋材料取自观测枢图鉴，选中角色后按 元素晶石 / 地区特产 / 怪物掉落 / 首领材料、天赋书 / 怪物掉落 / 周本材料 / 智识之冕 的顺序显示在头像右侧；数量为 1→90 突破与三技能满级的总需求<br>武器材料按 突破素材 + 两种怪物掉落 顺序显示，数量为 1→90 的突破总需求<br>三个选择窗口的「检查更新」可从公开图鉴接口拉取最新角色 / 武器 / 套装 / 材料并合并到图鉴（需联网；失败时自动使用内置数据）
+  </p>
+</main>
+
+<!-- 角色图鉴 -->
+<div id="charModal" class="modal">
+  <div class="mask" data-close></div>
+  <div class="sheet">
+    <div class="sheet-hd">
+      <div>
+        <h2 class="display">角色图鉴</h2>
+        <p id="charCount" class="sub">数据来源：原神观测枢 · 米游社角色图鉴</p>
+      </div>
+      <div class="sheet-tools">
+        <div class="filterRow" id="charFilterRow"></div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.2"/><path d="m16 16 4 4"/></svg>
+          <input id="charSearch" type="search" placeholder="搜索角色名称">
+        </div>
+        <button type="button" class="chip btn-close" data-close>关闭</button>
+      </div>
+    </div>
+    <div class="syncbar" id="charSync"><span class="syncDot"></span><span class="syncTxt">图鉴数据：内置版本</span><button type="button" class="chip syncBtn">检查更新</button></div>
+    <div id="charGrid" class="scrollY grid7"></div>
+  </div>
+</div>
+
+<!-- 武器图鉴 -->
+<div id="weaponModal" class="modal">
+  <div class="mask" data-close></div>
+  <div class="sheet">
+    <div class="sheet-hd">
+      <div>
+        <h2 class="display">武器图鉴</h2>
+        <p id="wpCount" class="sub">数据来源：原神观测枢 · 米游社武器图鉴</p>
+      </div>
+      <div class="sheet-tools">
+        <div class="filterRow" id="wpTypeRow"></div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.2"/><path d="m16 16 4 4"/></svg>
+          <input id="wpSearch" type="search" placeholder="搜索武器名称">
+        </div>
+        <button type="button" class="chip btn-close" data-close>关闭</button>
+      </div>
+    </div>
+    <div class="syncbar" id="wpSync"><span class="syncDot"></span><span class="syncTxt">图鉴数据：内置版本</span><button type="button" class="chip syncBtn">检查更新</button></div>
+    <div id="wpGrid" class="scrollY grid7"></div>
+  </div>
+</div>
+
+<!-- 圣遗物图鉴 -->
+<div id="artModal" class="modal">
+  <div class="mask" data-close></div>
+  <div class="sheet">
+    <div class="sheet-hd">
+      <div>
+        <h2 class="display">圣遗物图鉴</h2>
+        <p id="artCount" class="sub">数据来源：原神观测枢圣遗物图鉴</p>
+      </div>
+      <div class="sheet-tools">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.2"/><path d="m16 16 4 4"/></svg>
+          <input id="artSearch" type="search" placeholder="搜索套装名称">
+        </div>
+        <button type="button" class="chip btn-close" data-close>关闭</button>
+      </div>
+    </div>
+    <div class="syncbar" id="artSync"><span class="syncDot"></span><span class="syncTxt">图鉴数据：内置版本</span><button type="button" class="chip syncBtn">检查更新</button></div>
+    <div id="artGrid" class="scrollY grid7"></div>
+  </div>
+</div>
+
+<!-- 主词条 -->
+<div id="mainModal" class="modal" style="z-index:60">
+  <div class="mask" data-close></div>
+  <div class="sheet sheet-sm">
+    <div class="sheet-hd">
+      <h2 id="mainTitle" class="display">选择主词条</h2>
+      <button type="button" class="chip btn-close" data-close style="margin-left:auto">关闭</button>
+    </div>
+    <p class="sub" style="margin-top:4px">数值为 5 星 20 级满级主词条标准值</p>
+    <div id="mainList" class="main-list"></div>
+  </div>
+</div>
+
+<script src="js/data-matdata.js"></script>
+<script src="js/data-appdata.js"></script>
+<script src="js/data-portraits.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
